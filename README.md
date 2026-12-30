@@ -55,3 +55,16 @@ It is designed mobile-first for a 390px-wide viewport. In desktop browsers, use 
 ## Tech
 
 Vanilla HTML, CSS and JavaScript. The course is procedurally laid out and drawn as inline SVG. Route odds on the tee picker come from a small Monte Carlo simulation of the real shot engine that runs on page load.
+
+## Crash log
+
+If the page breaks in someone's browser, a small script tells the shared crash log at
+[murder-cycle.netlify.app/crashes](https://murder-cycle.netlify.app/crashes). It sends the error,
+file, line, browser and a random id made at the first crash. It sends nothing until something
+breaks, and nothing at all with Do Not Track on. It is
+inside `index.html`, first in `<head>`, so the game stays one file. The original is `signals.js` in
+the Murder-Cycle repo: change it there, then copy it in here.
+
+## Change log
+
+- **2026-12-30**: Added the crash log script to `index.html`. Nothing about the game changed.

@@ -42,6 +42,7 @@ Tuned by Monte Carlo sims of the real engine. Par 4 averages: Safe 4.38, Steady 
 Sections, in order, each marked with a `/* ---- NAME ---- */` comment in the script:
 
 - **Head**: standalone document (doctype, charset, viewport meta with `viewport-fit=cover`). The favicon is an inline SVG data URI (white ball on felt green) so the game stays one file with no favicon.ico request.
+- **Crash log**: the first script in `<head>` (added 2026-12-30). A copy of `signals.js` from the Murder-Cycle repo, inlined to keep this one file. Don't edit it here; see README.
 - **CSS**: four base rules first (`[hidden]{display:none!important}`, safe-area padding on `:root`, body margin 0, img max-width), then design tokens on `:root` (felt green box lid, cream scorecard, gold pinstripe), then title/setup/play/overlay styles. The `[hidden]` rule matters: overlays set `display:flex`, which would otherwise beat the browser's default hidden styling and stack every overlay on the title screen.
 - **HTML**: screens `#s-title`, `#s-setup`, `#s-play`; overlays `#o-hole` (also used for the round-start card), `#o-card`, `#o-rules`, `#o-menu`, `#o-final`.
 - **DATA**: `HOLES` (par, yards, handicap, dogleg bend) expanded into per-hole tiers. Each tier is `[branchPegs, joinIndex, hazards]`. Lane order L, LR, RL, R maps to tiers by dogleg sign (`laneTier`). `TIER_NAMES`, `COLORS`, `PAR_TOTAL`.
