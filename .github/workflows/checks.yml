@@ -21,15 +21,7 @@ jobs:
           node-version: 24
       - run: npm install --no-save --no-package-lock --prefix tests playwright@1
       - run: tests/node_modules/.bin/playwright install --with-deps webkit chromium
-      - name: TEMPORARY the new checks must fail on the old game
-        run: |
-          git worktree add /tmp/old origin/main
-          if SITE=/tmp/old node --test --test-reporter=spec tests/*.test.mjs; then echo "the old game passed"; exit 1; fi
-      - name: TEMPORARY the same checks on a trial merge with the animations branch
-        run: |
-          git worktree add --detach /tmp/both HEAD
-          cd /tmp/both
-          git -c user.name=t -c user.email=t@example.com merge --no-commit -X ours origin/animations || git status --short
-          ls js
-          cd - && SITE=/tmp/both node --test --test-reporter=spec tests/*.test.mjs
       - run: node --test --test-reporter=spec tests/*.test.mjs
+      - name: TEMPORARY pictures
+        if: always()
+        run: node tests/shots.mjs . golf
