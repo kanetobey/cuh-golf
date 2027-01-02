@@ -65,6 +65,15 @@ breaks, and nothing at all with Do Not Track on. It is
 inside `index.html`, first in `<head>`, so the game stays one file. The original is `signals.js` in
 the Murder-Cycle repo: change it there, then copy it in here.
 
+## Tests
+
+`tests/` opens the game at iPhone size in Safari's engine and in Chromium on every pull request
+(`.github/workflows/checks.yml`). It runs on GitHub's machines and reaches no live site. The page
+doesn't load anything from that folder.
+
 ## Change log
 
+- **2027-01-01**: New Round now asks first when an unfinished round is saved, and says which hole it
+  is on. Keep My Round goes back to the title. The saved round is only replaced at Tee Off. Rules and
+  balance are the same. Added the tests.
 - **2026-12-30**: Added the crash log script to `index.html`. Nothing about the game changed.
