@@ -36,7 +36,7 @@ for (const [name, engine] of Object.entries({ webkit, chromium })) {
     const open = async () => {
       const ctx = await browser.newContext(PHONE);
       const page = await ctx.newPage();
-      page.setDefaultTimeout(8000);
+      page.setDefaultTimeout(30_000);   // WebKit can be slow to start
       page.problems = [];
       page.on('pageerror', e => page.problems.push(e.message));
       page.on('console', m => { if (m.type() === 'error') page.problems.push(m.text()); });
