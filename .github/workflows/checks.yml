@@ -4,8 +4,6 @@ name: checks
 on:
   pull_request:
   workflow_dispatch:
-  push:
-    branches: [claude/new-round-asks-first]
 permissions:
   contents: read
 jobs:
@@ -14,14 +12,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 24
       - run: npm install --no-save --no-package-lock --prefix tests playwright@1
       - run: tests/node_modules/.bin/playwright install --with-deps webkit chromium
       - run: node --test --test-reporter=spec tests/*.test.mjs
-      - name: TEMPORARY pictures
-        if: always()
-        run: node tests/shots.mjs . golf
