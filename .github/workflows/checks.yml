@@ -1,0 +1,20 @@
+# Opens the game at iPhone size in Safari's engine and in Chromium on every pull
+# request. Everything is served from the runner: no test touches the live site.
+name: checks
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-save --no-package-lock --prefix tests playwright@1
+      - run: tests/node_modules/.bin/playwright install --with-deps webkit chromium
+      - run: node --test --test-reporter=spec tests/*.test.mjs

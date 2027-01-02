@@ -363,6 +363,28 @@ table.sc{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric
   </div>
 </div>
 
+<!-- NEW ROUND: ASK FIRST -->
+<div class="ov pad" id="o-new" hidden>
+  <div class="card">
+    <h2>Start a new round?</h2>
+    <p class="sub" id="on-text">You have a saved round. Teeing off in a new one replaces it.</p>
+    <div class="stack" style="align-items:stretch">
+      <button class="btn" id="b-newkeep">Keep My Round</button>
+      <button class="btn ghost" id="b-newgo" style="color:var(--ink);border-color:var(--ink);box-shadow:0 4px 0 var(--ink)">Start New Round</button>
+    </div>
+  </div>
+</div>
+<script>
+// New Round asks first when an unfinished round is saved. This sits beside its markup, ahead of the game's own script,
+// so it hears the tap before the game does: with nothing to lose it stays out of the way and setup opens as usual.
+document.getElementById('b-new').addEventListener('click',e=>{const s=load();if(!s||s.phase==='final')return;
+ e.stopImmediatePropagation();
+ document.getElementById('on-text').textContent=`You have a saved round on hole ${s.hole+1}. Teeing off in a new one replaces it.`;
+ document.getElementById('o-new').hidden=false},true);
+document.getElementById('b-newkeep').addEventListener('click',()=>{document.getElementById('o-new').hidden=true});
+document.getElementById('b-newgo').addEventListener('click',()=>{document.getElementById('o-new').hidden=true;openSetup()});
+</script>
+
 <!-- FINAL -->
 <div class="ov pad" id="o-final" hidden>
   <div class="card wide">

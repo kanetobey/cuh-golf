@@ -61,6 +61,8 @@ Sections, in order, each marked with a `/* ---- NAME ---- */` comment in the scr
 - `window.claude?.hot` lines in BOOT are harmless hot-reload hooks left over from the artifact runtime the game was first built in.
 - Every visible button is at least 44px tall, including the three camera-mode buttons (Hole, Ball, Course). Keep new controls at 44px or more.
 - The game was first built inside the Claude artifact host, which injected the document wrapper, viewport meta and base styles. Those now live in the file itself (added 2026-10-28) so it works standalone on GitHub Pages.
+- New Round asks first when an unfinished round is saved (added 2027-01-01): overlay `#o-new`, with its own small script right beside it in the HTML. It sits there, and not in SETUP, so the `animations` branch, which moves the main script into `js/`, still merges. It can move into `js/ui.js` after that.
+- Checks: `tests/site.test.mjs` runs on every pull request (WebKit and Chromium at 390x844, outside requests blocked). `SITE=<folder>` points it at another copy of the game.
 
 ## Backlog (parked, do not build until asked)
 
